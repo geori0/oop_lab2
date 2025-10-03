@@ -46,16 +46,16 @@ Seven::Seven(const Seven &other) : arr(other.arr) {}
 Seven::Seven(Seven &&other) noexcept : arr(std::move(other.arr)) {}
 
 Seven Seven::add(const Seven &other) const {
-  size_t iter;
+  size_t n;
   Seven res;
   if (getSize() > other.getSize()) {
-    iter = getSize();
+    n = getSize();
   } else {
-    iter = other.getSize();
+    n = other.getSize();
   }
   int x, y;
   int b = 0;
-  for (size_t i = 0; (i < iter) || b; ++i) {
+  for (size_t i = 0; (i < n) || b; ++i) {
     if (i < getSize()) {
       x = getItem(i) - '0';
     } else {
